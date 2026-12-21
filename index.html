@@ -175,6 +175,22 @@ p { margin: 0; }
 .card-body p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
 .card-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
 .ver { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.card.featured .card-preview { padding: 20px 0 20px 20px; display: flex; align-items: center; }
+.card.featured .card-preview .shot-img { aspect-ratio: auto; border-bottom: 1px solid #2a3040; border-radius: 10px; }
+.card.featured .card-body { border-top: 0; padding: 28px; align-content: center; }
+.card.featured .icon { --s: 64px; }
+.card.featured h3 { font-size: 30px; }
+.card.featured .card-body p { font-size: 16px; }
+.card.featured .card-body p.desc { font-size: 14.5px; line-height: 1.6; margin-top: 14px; }
+@media (max-width: 860px) {
+  .card.featured { display: flex; }
+  .card.featured .card-preview { padding: 18px 18px 0; }
+  .card.featured .card-preview .shot-img { border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .card.featured .card-body { border-top: 1px solid var(--line); padding: 18px; }
+  .card.featured h3 { font-size: 22px; }
+  .card.featured .card-body p.desc { display: none; }
+}
 .no-results { padding: 48px 0; text-align: center; color: var(--muted); grid-column: 1 / -1; }
 
 .icon {
@@ -806,7 +822,7 @@ const APPS = [
     ]
   },
   {
-    id: 'atoll', name: 'Atoll', hue: 172, glyph: 'ring', repo: 'kyomor1/atoll',
+    id: 'atoll', name: 'Atoll', hue: 172, glyph: 'ring', repo: 'kyomor1/atoll', pin: true, cover: 1,
     kind: { ru: 'Браузер', uk: 'Браузер', en: 'Browser' },
     tag: { ru: 'Тихий браузер: реклама и трекеры остаются за рифом', uk: 'Тихий браузер: реклама й трекери лишаються за рифом', en: 'A quiet browser: ads and trackers stay behind the reef' },
     platforms: ['win', 'linux'], ver: '0.0.9', date: '2026-12-21', release: 'v0.0.9', shotSize: [1400, 753],
@@ -965,13 +981,15 @@ function home() {
 
 function renderGrid() {
   const q = query.trim().toLowerCase();
-  const list = APPS.filter(a => !q || (a.name + L(a.tag) + L(a.kind)).toLowerCase().includes(q));
+  // Закреплённые (Atoll) всегда первыми, остальные — от новых к старым.
+  const list = [...APPS.filter(a => a.pin), ...APPS.filter(a => !a.pin).reverse()]
+    .filter(a => !q || (a.name + L(a.tag) + L(a.kind)).toLowerCase().includes(q));
   $('#grid').innerHTML = list.length ? list.map(a => `
-    <a class="card" href="#${a.id}" style="--h:${a.hue}">
-      <div class="card-preview">${mock(a, 0)}</div>
+    <a class="card${a.pin ? ' featured' : ''}" href="#${a.id}" style="--h:${a.hue}">
+      <div class="card-preview">${mock(a, a.cover || 0)}</div>
       <div class="card-body">
         ${icon(a)}
-        <div><h3>${a.name}</h3><p>${L(a.tag)}</p></div>
+        <div><h3>${a.name}</h3><p>${L(a.tag)}</p>${a.pin ? `<p class="desc">${L(a.desc)}</p>` : ''}</div>
         <div class="card-foot">${plats(a.platforms)}<span class="ver">v${a.ver} · ${fmtDate(a.date, true)}</span></div>
       </div>
     </a>`).join('') : `<p class="no-results">${t('none')}</p>`;
