@@ -824,10 +824,10 @@ const APPS = [
     ]
   },
   {
-    id: 'atoll', name: 'Atoll', hue: 172, glyph: 'ring', repo: 'kyomor1/atoll', pin: true, cover: 1,
+    id: 'atoll', name: 'Atoll', hue: 172, glyph: 'ring', repo: 'kyomor1/atoll', pin: true,
     kind: { ru: 'Браузер', uk: 'Браузер', en: 'Browser' },
     tag: { ru: 'Тихий браузер: реклама и трекеры остаются за рифом', uk: 'Тихий браузер: реклама й трекери лишаються за рифом', en: 'A quiet browser: ads and trackers stay behind the reef' },
-    platforms: ['win', 'linux'], ver: '0.0.9', date: '2026-12-21', release: 'v0.0.9', shotSize: [1400, 753],
+    platforms: ['win', 'linux'], ver: '0.0.9', date: '2026-12-21', release: 'v0.0.9', shotSize: [1487, 930],
     files: [
       { kind: { ru: 'Установщик', uk: 'Інсталятор', en: 'Installer' }, file: 'AtollSetup-0.0.9.exe', size: '145 MB' },
       { plat: 'linux', kind: { ru: 'Ubuntu, Debian, Mint', uk: 'Ubuntu, Debian, Mint', en: 'Ubuntu, Debian, Mint' }, file: 'atoll_0.0.9_amd64.deb', size: '129 MB' },
@@ -844,8 +844,12 @@ const APPS = [
       uk: ['Блокування реклами, трекерів і фішингу', 'Переклад сторінок і виділеного тексту', 'Паролі в зашифрованому вигляді, Windows Hello, імпорт із Chrome, Edge та інших', 'Вікна інкогніто', 'Розширення Chrome і користувацькі скрипти', 'YouTube: пропуск спонсорських вставок', 'Вивантаження неактивних вкладок, ігровий режим', 'Вкладки зверху або збоку, темна, світла й тема «Риф»', 'Відео H.264/AAC: Twitch та інші', 'Підписані автооновлення', 'Російський та англійський інтерфейс'],
       en: ['Blocks ads, trackers and phishing', 'Translates pages and selected text', 'Encrypted passwords, Windows Hello, import from Chrome, Edge and others', 'Incognito windows', 'Chrome extensions and user scripts', 'YouTube: SponsorBlock', 'Unloads inactive tabs, game mode', 'Tabs on top or on the side; dark, light and Reef themes', 'H.264/AAC video: Twitch and more', 'Signed automatic updates', 'Russian and English interface']
     },
-    images: ['screenshots/atoll-1.png', 'screenshots/atoll-2.png', 'screenshots/atoll-3.png'],
-    shots: { ru: ['Первый запуск', 'Новая вкладка', 'Настройки'], uk: ['Перший запуск', 'Нова вкладка', 'Налаштування'], en: ['First run', 'New tab', 'Settings'] },
+    images: ['screenshots/atoll-themes.jpg', 'screenshots/atoll-side.jpg', 'screenshots/atoll-tabs.jpg', 'screenshots/atoll-block.jpg', 'screenshots/atoll-translate.jpg', 'screenshots/atoll-dark.jpg', 'screenshots/atoll-crab.jpg', 'screenshots/atoll-game.jpg', 'screenshots/atoll-welcome.jpg'],
+    shots: {
+      ru: ['Тёмная, светлая и «Риф»', 'Обои «Закат», вкладки сбоку', 'Вкладки по группам и меню вкладки', 'Блокировщик: 100 из 100', 'Перевод прямо на странице', 'Тёмная тема для любого сайта', 'Нет интернета', 'Мини-игра с крабом', 'Первый запуск'],
+      uk: ['Темна, світла й «Риф»', 'Шпалери «Захід», вкладки збоку', 'Вкладки за групами й меню вкладки', 'Блокувальник: 100 зі 100', 'Переклад просто на сторінці', 'Темна тема для будь-якого сайту', 'Немає інтернету', 'Міні-гра з крабом', 'Перший запуск'],
+      en: ['Dark, light and Reef', 'Sunset wallpaper, tabs on the side', 'Tab groups and the tab menu', 'Ad blocker: 100 out of 100', 'Translation right on the page', 'Dark mode for any site', 'No internet', 'Crab mini-game', 'First run']
+    },
     req: [
       ['Windows', { ru: '10 или 11, x64', uk: '10 або 11, x64', en: '10 or 11, x64' }],
       ['Linux', { ru: 'x64, glibc 2.39 или новее (Ubuntu 24.04+)', uk: 'x64, glibc 2.39 або новіша (Ubuntu 24.04+)', en: 'x64, glibc 2.39 or newer (Ubuntu 24.04+)' }],
