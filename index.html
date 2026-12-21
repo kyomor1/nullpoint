@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Приложения Kyo Mori для Windows: Converty, FPS Scope, D-Shift, Clipy, AudioHub, Docy и Brighty. Русский, украинский и английский.">
+<meta name="description" content="Приложения Kyo Mori для Windows: Converty, FPS Scope, D-Shift, Clipy, AudioHub, Docy, Brighty и браузер Atoll. Русский, украинский и английский.">
 <title>Nullpoint</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -261,6 +261,7 @@ kbd { font-family: var(--f-mono); font-size: 12px; padding: 3px 7px; border-radi
 .dl-file .kind { font-weight: 600; }
 .dl-file .fname { font-family: var(--f-mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .dl-file .btn { justify-content: center; }
+.dl-file[hidden] { display: none; }
 
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: 14.5px; margin: 0; }
 .kv dt { color: var(--muted); font-family: var(--f-mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; padding-top: 3px; }
@@ -550,6 +551,7 @@ const GLYPH = {
   chat: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 9h7M8.5 12h4.5"/>',
   wave: '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>',
   doc: '<path d="M6.5 3h8l4 4v13a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14.5 3v4h4M8.5 11.5h7M8.5 14.5h7M8.5 17.5h4.5"/>',
+  ring: '<circle cx="12" cy="12" r="7.5" stroke-dasharray="9.8 2" transform="rotate(-40 12 12)"/><circle cx="12" cy="12" r="3.2"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'
 };
 
@@ -802,6 +804,43 @@ const APPS = [
     log: [
       { v: '1.0.0', d: '2026-11-21', items: { ru: ['Первый выпуск: значок в трее и панель с ползунком яркости для каждого монитора', 'Внешние мониторы по DDC/CI, экран ноутбука через Windows', 'Запуск вместе с Windows, русский и английский интерфейс, установщик и портативная версия'], en: ['First release: a tray icon and a panel with a brightness slider for each monitor', 'External monitors over DDC/CI, laptop screen through Windows', 'Start with Windows, Russian and English interface, installer and portable version'] } }
     ]
+  },
+  {
+    id: 'atoll', name: 'Atoll', hue: 172, glyph: 'ring', repo: 'kyomor1/atoll',
+    kind: { ru: 'Браузер', uk: 'Браузер', en: 'Browser' },
+    tag: { ru: 'Тихий браузер: реклама и трекеры остаются за рифом', uk: 'Тихий браузер: реклама й трекери лишаються за рифом', en: 'A quiet browser: ads and trackers stay behind the reef' },
+    platforms: ['win', 'linux'], ver: '0.0.9', date: '2026-12-21', release: 'v0.0.9', shotSize: [1400, 753],
+    files: [
+      { kind: { ru: 'Установщик', uk: 'Інсталятор', en: 'Installer' }, file: 'AtollSetup-0.0.9.exe', size: '145 MB' },
+      { plat: 'linux', kind: { ru: 'Ubuntu, Debian, Mint', uk: 'Ubuntu, Debian, Mint', en: 'Ubuntu, Debian, Mint' }, file: 'atoll_0.0.9_amd64.deb', size: '129 MB' },
+      { plat: 'linux', kind: { ru: 'Arch, CachyOS: вместе с PKGBUILD, затем makepkg -si', uk: 'Arch, CachyOS: разом із PKGBUILD, потім makepkg -si', en: 'Arch, CachyOS: with PKGBUILD, then makepkg -si' }, file: 'atoll-0.0.9-linux-x64.tar.xz', size: '129 MB' },
+      { plat: 'linux', kind: { ru: 'PKGBUILD для Arch', uk: 'PKGBUILD для Arch', en: 'PKGBUILD for Arch' }, file: 'PKGBUILD', size: '1 KB' }
+    ],
+    desc: {
+      ru: 'Atoll — браузер на основе Chromium. Реклама, трекеры и фишинг блокируются сразу, по спискам uBlock Origin, EasyList и региональным. Встроены перевод страниц, менеджер паролей с Windows Hello, пользовательские скрипты, пропуск спонсорских вставок на YouTube и расширения Chrome. Неактивные вкладки выгружаются из памяти, а сам браузер обновляется без лишних вопросов.',
+      uk: 'Atoll — браузер на основі Chromium. Реклама, трекери та фішинг блокуються одразу, за списками uBlock Origin, EasyList і регіональними. Вбудовані переклад сторінок, менеджер паролів з Windows Hello, користувацькі скрипти, пропуск спонсорських вставок на YouTube і розширення Chrome. Неактивні вкладки вивантажуються з пам\'яті, а сам браузер оновлюється без зайвих питань.',
+      en: 'Atoll is a Chromium-based browser. Ads, trackers and phishing are blocked out of the box using the uBlock Origin, EasyList and regional lists. Built in: page translation, a password manager with Windows Hello, user scripts, SponsorBlock for YouTube and Chrome extensions. Inactive tabs are unloaded from memory, and the browser keeps itself up to date.'
+    },
+    features: {
+      ru: ['Блокировка рекламы, трекеров и фишинга', 'Перевод страниц и выделенного текста', 'Пароли в зашифрованном виде, Windows Hello, импорт из Chrome, Edge и других', 'Окна инкогнито', 'Расширения Chrome и пользовательские скрипты', 'YouTube: пропуск спонсорских вставок', 'Выгрузка неактивных вкладок, игровой режим', 'Вкладки сверху или сбоку, тёмная, светлая и тема «Риф»', 'Видео H.264/AAC: Twitch и другие', 'Подписанные автообновления', 'Русский и английский интерфейс'],
+      uk: ['Блокування реклами, трекерів і фішингу', 'Переклад сторінок і виділеного тексту', 'Паролі в зашифрованому вигляді, Windows Hello, імпорт із Chrome, Edge та інших', 'Вікна інкогніто', 'Розширення Chrome і користувацькі скрипти', 'YouTube: пропуск спонсорських вставок', 'Вивантаження неактивних вкладок, ігровий режим', 'Вкладки зверху або збоку, темна, світла й тема «Риф»', 'Відео H.264/AAC: Twitch та інші', 'Підписані автооновлення', 'Російський та англійський інтерфейс'],
+      en: ['Blocks ads, trackers and phishing', 'Translates pages and selected text', 'Encrypted passwords, Windows Hello, import from Chrome, Edge and others', 'Incognito windows', 'Chrome extensions and user scripts', 'YouTube: SponsorBlock', 'Unloads inactive tabs, game mode', 'Tabs on top or on the side; dark, light and Reef themes', 'H.264/AAC video: Twitch and more', 'Signed automatic updates', 'Russian and English interface']
+    },
+    images: ['screenshots/atoll-1.png', 'screenshots/atoll-2.png', 'screenshots/atoll-3.png'],
+    shots: { ru: ['Первый запуск', 'Новая вкладка', 'Настройки'], uk: ['Перший запуск', 'Нова вкладка', 'Налаштування'], en: ['First run', 'New tab', 'Settings'] },
+    req: [
+      ['Windows', { ru: '10 или 11, x64', uk: '10 або 11, x64', en: '10 or 11, x64' }],
+      ['Linux', { ru: 'x64, glibc 2.39 или новее (Ubuntu 24.04+)', uk: 'x64, glibc 2.39 або новіша (Ubuntu 24.04+)', en: 'x64, glibc 2.39 or newer (Ubuntu 24.04+)' }],
+      [{ ru: 'Права', uk: 'Права', en: 'Rights' }, { ru: 'администратор не нужен', uk: 'адміністратор не потрібен', en: 'no admin needed' }],
+      [{ ru: 'Основа', uk: 'Основа', en: 'Engine' }, { ru: 'Chromium через CEF 158', uk: 'Chromium через CEF 158', en: 'Chromium via CEF 158' }],
+      [{ ru: 'Лицензии', uk: 'Ліцензії', en: 'Licenses' }, { ru: 'Chromium и CEF: CREDITS.html и LICENSE-CEF.txt в папке программы. Библиотеки Rust: <a href="licenses/atoll-third-party.txt" rel="noopener">список и тексты лицензий</a>', uk: 'Chromium і CEF: CREDITS.html та LICENSE-CEF.txt у теці програми. Бібліотеки Rust: <a href="licenses/atoll-third-party.txt" rel="noopener">список і тексти ліцензій</a>', en: 'Chromium and CEF: CREDITS.html and LICENSE-CEF.txt in the app folder. Rust libraries: <a href="licenses/atoll-third-party.txt" rel="noopener">list and license texts</a>' }]
+    ],
+    log: [
+      { v: '0.0.9', d: '2026-12-21', items: { ru: ['Windows: быстрое включение и выключение полноэкранного видео больше не перезагружает ролик и не оставляет чёрный экран', 'Новая вкладка: поиск стоит на одной высоте при любом числе строк сайтов', 'Значки закреплённых сайтов только в SVG (Gemini, ChatGPT и др.) теперь сохраняются'], uk: ['Windows: швидке вмикання й вимикання повноекранного відео більше не перезавантажує ролик і не лишає чорний екран', 'Нова вкладка: пошук стоїть на одній висоті за будь-якої кількості рядків сайтів', 'Значки закріплених сайтів лише в SVG (Gemini, ChatGPT тощо) тепер зберігаються'], en: ['Windows: quickly toggling video fullscreen no longer reloads the video or leaves it black', 'New tab: the search box keeps its position regardless of how many rows of sites there are', 'Pinned sites with SVG-only icons (Gemini, ChatGPT and others) now keep their icons'] } },
+      { v: '0.0.8', d: '2026-12-21', items: { ru: ['Новогодняя гирлянда на новой вкладке с 1 декабря по 31 января, выключается в настройках вкладки'], uk: ['Новорічна гірлянда на новій вкладці з 1 грудня по 31 січня, вимикається в налаштуваннях вкладки'], en: ['A New Year garland on the new tab from December 1 to January 31, can be turned off in the tab settings'] } },
+      { v: '0.0.7', d: '2026-12-21', items: { ru: ['Windows: окно больше не мигает при перетаскивании, если в системе выключен показ содержимого окна', 'Linux: в «О браузере» появляется кнопка «Страница загрузки», когда выходит новая версия'], uk: ['Windows: вікно більше не блимає під час перетягування, якщо в системі вимкнено показ вмісту вікна', 'Linux: у «Про браузер» з\'являється кнопка «Сторінка завантаження», коли виходить нова версія'], en: ['Windows: the window no longer flickers while dragging when showing window contents is turned off in the system', 'Linux: About shows a Download page button when a new version is out'] } },
+      { v: '0.0.6', d: '2026-12-21', items: { ru: ['Первый выпуск: блокировка рекламы, перевод страниц, пароли, окна инкогнито, видео H.264/AAC', 'Windows: ставится без прав администратора и обновляется сам', 'Linux: пакеты для Ubuntu, Debian и Arch'], uk: ['Перший випуск: блокування реклами, переклад сторінок, паролі, вікна інкогніто, відео H.264/AAC', 'Windows: встановлюється без прав адміністратора й оновлюється сам', 'Linux: пакети для Ubuntu, Debian та Arch'], en: ['First release: ad blocking, page translation, passwords, incognito windows, H.264/AAC video', 'Windows: installs without admin rights and updates itself', 'Linux: packages for Ubuntu, Debian and Arch'] } }
+    ]
   }
 ];
 
@@ -856,14 +895,15 @@ const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
 const fmtDate = (d, short) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'ru' ? 'ru-RU' : lang === 'uk' ? 'uk-UA' : 'en-US', short ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'long', year: 'numeric' });
 const icon = a => `<span class="icon" style="--h:${a.hue}" aria-hidden="true"><svg viewBox="0 0 24 24">${GLYPH[a.glyph]}</svg></span>`;
-const plats = () => `<span class="plats"><span class="plat">WINDOWS</span></span>`;
+const PLAT = { win: 'WINDOWS', linux: 'LINUX' };
+const plats = (p = ['win']) => `<span class="plats">${p.map(x => `<span class="plat">${PLAT[x]}</span>`).join('')}</span>`;
 const lockIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const dlIcon ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
 
 /* ---------- скриншоты и ссылки на загрузку ---------- */
 const RELEASES = 'https://github.com/kyomor1/nullpoint/releases/download';
 const mock = (a, i) => `<img class="shot-img" src="${a.images[i]}" alt="${a.name}: ${L(a.shots)[i]}" width="${a.shotSize[0]}" height="${a.shotSize[1]}" loading="lazy">`;
-const dlUrl = (a, f) => `${RELEASES}/${a.release}/${f.file}`;
+const dlUrl = (a, f) => `${a.repo ? `https://github.com/${a.repo}/releases/download` : RELEASES}/${a.release}/${f.file}`;
 
 /* ---------- views ---------- */
 let query = '';
@@ -932,7 +972,7 @@ function renderGrid() {
       <div class="card-body">
         ${icon(a)}
         <div><h3>${a.name}</h3><p>${L(a.tag)}</p></div>
-        <div class="card-foot">${plats()}<span class="ver">v${a.ver} · ${fmtDate(a.date, true)}</span></div>
+        <div class="card-foot">${plats(a.platforms)}<span class="ver">v${a.ver} · ${fmtDate(a.date, true)}</span></div>
       </div>
     </a>`).join('') : `<p class="no-results">${t('none')}</p>`;
 }
@@ -981,8 +1021,8 @@ function detail(a) {
       <aside style="min-width:0">
         <div class="block" id="download"><h2>${t('download')}</h2>
           <div class="dl">
-            <div class="dl-tabs" role="tablist"><button role="tab" aria-selected="true">WINDOWS</button></div>
-            <div class="dl-body">${a.files.map(f => `<div class="dl-file"><span class="kind">${L(f.kind)}</span><span class="fname">${f.file}${f.size ? ` · ${f.size}` : ''}</span>${a.release
+            <div class="dl-tabs" role="tablist">${(a.platforms || ['win']).map((p, i) => `<button role="tab" data-plat="${p}" aria-selected="${!i}">${PLAT[p]}</button>`).join('')}</div>
+            <div class="dl-body">${a.files.map(f => `<div class="dl-file" data-plat="${f.plat || 'win'}"${(f.plat || 'win') === (a.platforms || ['win'])[0] ? '' : ' hidden'}><span class="kind">${L(f.kind)}</span><span class="fname">${f.file}${f.size ? ` · ${f.size}` : ''}</span>${a.release
               ? `<a class="btn primary small" href="${dlUrl(a, f)}" rel="noopener">${dlIcon}${t('download')}</a>`
               : `<span class="btn small soon" aria-disabled="true">${t('soon')}</span>`}</div>`).join('')}
               ${a.release ? '' : `<p class="dl-note">${t('soon_note')}</p>`}</div>
@@ -994,6 +1034,10 @@ function detail(a) {
     </div>
   </div></div>`;
   view.querySelectorAll('[data-shot]').forEach(b => b.addEventListener('click', () => lightbox(a, +b.dataset.shot)));
+  view.querySelectorAll('.dl-tabs [data-plat]').forEach(b => b.addEventListener('click', () => {
+    view.querySelectorAll('.dl-tabs [data-plat]').forEach(x => x.setAttribute('aria-selected', x === b));
+    view.querySelectorAll('.dl-file[data-plat]').forEach(f => { f.hidden = f.dataset.plat !== b.dataset.plat; });
+  }));
 }
 
 function lab() {
