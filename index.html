@@ -199,6 +199,8 @@ p { margin: 0; }
   background: linear-gradient(145deg, hsl(var(--h) 75% 62%), hsl(calc(var(--h) + 40) 70% 42%));
   color: #0b0d12; box-shadow: inset 0 1px 0 hsl(0 0% 100% / .35), 0 6px 20px hsl(var(--h) 70% 40% / .3);
 }
+.icon.logo { background: none; box-shadow: none; border-radius: 0; filter: drop-shadow(0 6px 14px hsl(var(--h) 70% 30% / .35)); }
+.icon.logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .icon svg { width: 56%; height: 56%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .plats { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -910,7 +912,11 @@ const LAB = [
 const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
 const fmtDate = (d, short) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'ru' ? 'ru-RU' : lang === 'uk' ? 'uk-UA' : 'en-US', short ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'long', year: 'numeric' });
-const icon = a => `<span class="icon" style="--h:${a.hue}" aria-hidden="true"><svg viewBox="0 0 24 24">${GLYPH[a.glyph]}</svg></span>`;
+// Настоящие иконки программ (icons/<id>.png, 128 px); значок-заглушка — если иконки нет.
+const LOGOS = ['converty', 'fps-scope', 'd-shift', 'clipy', 'audiohub', 'docy', 'brighty', 'atoll', '404cord'];
+const icon = a => LOGOS.includes(a.id)
+  ? `<span class="icon logo" style="--h:${a.hue}" aria-hidden="true"><img src="icons/${a.id}.png" alt="" width="128" height="128"></span>`
+  : `<span class="icon" style="--h:${a.hue}" aria-hidden="true"><svg viewBox="0 0 24 24">${GLYPH[a.glyph]}</svg></span>`;
 const PLAT = { win: 'WINDOWS', linux: 'LINUX' };
 const plats = (p = ['win']) => `<span class="plats">${p.map(x => `<span class="plat">${PLAT[x]}</span>`).join('')}</span>`;
 const lockIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
