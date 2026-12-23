@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Приложения Kyo Mori для Windows: Converty, FPS Scope, D-Shift, Clipy, AudioHub, Docy, Brighty и браузер Atoll. Русский, украинский и английский.">
+<meta name="description" content="Приложения Kyo Mori для Windows: Converty, FPS Scope, D-Shift, Clipy, AudioHub, Docy, Brighty, Mirrory и браузер Atoll. Русский, украинский и английский.">
 <title>Nullpoint</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -653,17 +653,18 @@ const APPS = [
     id: 'd-shift', name: 'D-Shift', hue: 252, glyph: 'pad',
     kind: { ru: 'Геймпады', en: 'Controllers' },
     tag: { ru: 'DualShock 4 как Xbox-контроллер в любой игре на ПК', en: 'Your DualShock 4 as an Xbox controller in any PC game' },
-    platforms: ['win'], ver: '0.1.4', date: '2026-11-06', release: 'dshift-v0.1.4', shotSize: [980, 650],
+    platforms: ['win'], ver: '0.2.0', date: '2026-12-23', release: 'dshift-v0.2.0', shotSize: [980, 650],
     files: [
-      { kind: { ru: 'Установщик', en: 'Installer' }, file: 'DShift-Setup-0.1.4-x64.exe', size: '51 MB' }
+      { kind: { ru: 'Установщик', en: 'Installer' }, file: 'DShift-Setup-0.2.0-x64.exe', size: '51 MB' },
+      { kind: { ru: 'Портативная версия', en: 'Portable' }, file: 'DShift-Portable-0.2.0-x64.zip', size: '71 MB' }
     ],
     desc: {
       ru: 'Подключаешь DualShock 4 к компьютеру по USB или Bluetooth, и игры видят его как контроллер Xbox 360. Кнопки, стики, триггеры, тачпад, подсветку и вибрацию можно настроить в профилях. Если игра получает нажатия дважды, D-Shift спрячет от неё физический геймпад, и останется только виртуальный.',
       en: 'Connect a DualShock 4 to your PC over USB or Bluetooth and games see it as an Xbox 360 controller. Buttons, sticks, triggers, touchpad, light bar and vibration are all set up in profiles. If a game gets every press twice, D-Shift hides the physical pad from it so only the virtual one remains.'
     },
     features: {
-      ru: ['Эмуляция контроллера Xbox 360', 'Переназначение кнопок, стиков и триггеров', 'Тачпад как мышь', 'Цвет подсветки, вибрация и заряд', 'Профили: создать, дублировать, переключить', 'USB и Bluetooth, геймпад находится сам', 'Защита от двойного ввода через HidHide', 'Прямой режим для игр с родной поддержкой DS4'],
-      en: ['Xbox 360 controller emulation', 'Button, stick and trigger remapping', 'Touchpad as a mouse', 'Light bar color, vibration and battery', 'Profiles: create, duplicate, switch', 'USB and Bluetooth, found automatically', 'Double-input protection via HidHide', 'Direct mode for games with native DS4 support']
+      ru: ['Эмуляция контроллера Xbox 360', 'Переназначение кнопок, стиков и триггеров', 'Тачпад как мышь', 'Цвет подсветки, вибрация и заряд', 'Профили: создать, дублировать, переключить', 'USB и Bluetooth, геймпад находится сам', 'Защита от двойного ввода через HidHide', 'Прямой режим для игр с родной поддержкой DS4', 'Русский, украинский и английский интерфейс'],
+      en: ['Xbox 360 controller emulation', 'Button, stick and trigger remapping', 'Touchpad as a mouse', 'Light bar color, vibration and battery', 'Profiles: create, duplicate, switch', 'USB and Bluetooth, found automatically', 'Double-input protection via HidHide', 'Direct mode for games with native DS4 support', 'Russian, Ukrainian and English interface']
     },
     keysTitle: { ru: 'Кнопки геймпада', en: 'Controller shortcuts' },
     keys: [
@@ -681,6 +682,7 @@ const APPS = [
       [{ ru: 'Лицензия', en: 'License' }, 'MIT']
     ],
     log: [
+      { v: '0.2.0', d: '2026-12-23', items: { ru: ['Геймпад на главном экране перерисован по образцу DualShock 4; обновлены значок программы, иконки и детали интерфейса', 'Украинский язык: окна, трей, уведомления и установщик. При первом запуске язык берётся из Windows, сменить его можно в настройках', 'Появилась портативная версия'], uk: ['Геймпад на головному екрані перемальовано за зразком DualShock 4; оновлено значок програми, іконки та деталі інтерфейсу', 'Українська мова: вікна, трей, сповіщення та інсталятор. Під час першого запуску мова береться з Windows, змінити її можна в налаштуваннях', 'З’явилася портативна версія'], en: ['The gamepad on the main screen was redrawn after the DualShock 4; the app icon, interface icons and details were refreshed', 'Ukrainian language: windows, tray, notifications and installer. On first launch the language follows Windows and can be changed in Settings', 'A portable version is now available'] } },
       { v: '0.1.4', d: '2026-11-06', items: { ru: ['Предварительная версия', 'Заряд снова показывается одним числом с шагом 10 %: 90 %, 80 %, 70 %', 'Новый логотип в виде компактного силуэта геймпада: в окне, на значке, в трее, на ярлыках и в установщике', 'Настройки и профили сохраняются при обновлении'], en: ['Preview release', 'Battery level is shown as a single number again, in 10% steps: 90%, 80%, 70%', 'New logo shaped as a compact gamepad silhouette: in the window, app icon, tray, shortcuts and installer', 'Settings and profiles are kept when updating'] } },
       { v: '0.1.3', d: '2026-11-06', items: { ru: ['Первый собственный логотип D-Shift: в окне, на значке, в трее, на ярлыках и в установщике', 'Заряд показывается диапазоном, например 80–89 %, так, как его сообщает сам геймпад', 'Различаются состояния «заряжается» и «полностью заряжен»; при неизвестном статусе процент не выдумывается'], en: ['First dedicated D-Shift logo: in the window, app icon, tray, shortcuts and installer', 'Battery level is shown as a range, such as 80–89%, exactly as the gamepad reports it', 'Charging and fully charged states are told apart; an unknown status no longer shows a made-up percentage'] } },
       { v: '0.1.2', d: '2026-11-06', items: { ru: ['Изображение геймпада перерисовано и теперь масштабируется вместе с окном; добавлены L1/R1 и L2/R2', 'Кнопка Stop отключает геймпад по Bluetooth без удаления сопряжения, Start возобновляет поиск', 'Удержание PS + OPTIONS 2 секунды выключает геймпад; включить его снова можно кнопкой PS', 'Правая панель помещается без прокрутки даже в маленьком окне, кнопки окна стали аккуратнее'], en: ['The gamepad picture was redrawn and now scales with the window; L1/R1 and L2/R2 were added', 'The Stop button disconnects a Bluetooth gamepad without removing the pairing, Start resumes searching', 'Holding PS + OPTIONS for 2 seconds turns the gamepad off; press PS to turn it back on', 'The right panel fits without scrolling even in a small window, and the window buttons look cleaner'] } },
@@ -877,6 +879,40 @@ const APPS = [
       { v: '0.0.2', d: '2026-12-19', items: { ru: ['При переносе паролей из другого браузера переносятся и пароли приложений Android, а о пропущенных записях Atoll пишет причину'], uk: ['Під час перенесення паролів з іншого браузера переносяться й паролі застосунків Android, а про пропущені записи Atoll пише причину'], en: ['Importing passwords from another browser now includes Android app passwords, and Atoll explains why any entry was skipped'] } },
       { v: '0.0.1', d: '2026-12-19', items: { ru: ['Первая версия: установщик без прав администратора и мастер первого запуска с переносом закладок, истории и паролей из других браузеров, выбором темы, цвета и обоев', 'Блокировка рекламы и трекеров, предупреждения о мошеннических сайтах, перевод страниц, пароли, адреса и карты, новая вкладка с погодой и обоями, пропуск спонсорских вставок на YouTube', 'Русский и английский интерфейс, защита «песочница», версии для Windows и Linux'], uk: ['Перша версія: інсталятор без прав адміністратора й майстер першого запуску з перенесенням закладок, історії та паролів з інших браузерів, вибором теми, кольору й шпалер', 'Блокування реклами й трекерів, попередження про шахрайські сайти, переклад сторінок, паролі, адреси й картки, нова вкладка з погодою та шпалерами, пропуск спонсорських вставок на YouTube', 'Російський та англійський інтерфейс, захист «пісочниця», версії для Windows і Linux'], en: ['First version: an installer without admin rights and a first-run wizard that imports bookmarks, history and passwords from other browsers and sets the theme, color and wallpaper', 'Ad and tracker blocking, scam site warnings, page translation, passwords, addresses and cards, a new tab with weather and wallpapers, SponsorBlock for YouTube', 'Russian and English interface, sandbox protection, Windows and Linux versions'] } }
     ]
+  },
+  {
+    id: 'mirrory', name: 'Mirrory', hue: 38, glyph: 'ring',
+    kind: { ru: 'Телефон', uk: 'Телефон', en: 'Phone' },
+    tag: { ru: 'Экран Android-телефона на ПК по Wi-Fi или USB', uk: 'Екран Android-телефону на ПК через Wi-Fi або USB', en: 'Your Android screen on a PC over Wi-Fi or USB' },
+    platforms: ['win'], ver: '1.2.0', date: '2026-12-23', release: 'mirrory-v1.2.0', shotSize: [1500, 860],
+    files: [
+      { kind: { ru: 'Установщик', uk: 'Інсталятор', en: 'Installer' }, file: 'Mirrory-1.2.0-setup-win-x64.exe', size: '51 MB' },
+      { kind: { ru: 'Портативная версия', uk: 'Портативна версія', en: 'Portable' }, file: 'Mirrory-1.2.0-portable-win-x64.zip', size: '68 MB' }
+    ],
+    desc: {
+      ru: 'Mirrory показывает экран Android-телефона в окне на компьютере и позволяет управлять им мышью и клавиатурой. Телефон один раз добавляется по QR-коду, дальше хватает одной кнопки: Mirrory сама находит его в домашней сети. Маленький помощник на телефоне включает отладку по Wi-Fi, когда ты дома, его можно отключить в настройках. Внутри открытая программа scrcpy.',
+      uk: 'Mirrory показує екран Android-телефону у вікні на комп’ютері й дає змогу керувати ним мишею та клавіатурою. Телефон один раз додається за QR-кодом, далі вистачає однієї кнопки: Mirrory сама знаходить його в домашній мережі. Маленький помічник на телефоні вмикає налагодження через Wi-Fi, коли ти вдома, його можна вимкнути в налаштуваннях. Усередині відкрита програма scrcpy.',
+      en: 'Mirrory shows your Android phone in a window on your PC and lets you control it with the mouse and keyboard. Add the phone once with a QR code, then it takes one button: Mirrory finds it on your home network by itself. A small helper on the phone turns on wireless debugging when you are home, and you can switch it off in Settings. Built on the open-source scrcpy.'
+    },
+    features: {
+      ru: ['Подключение по Wi-Fi или USB', 'Добавление телефона по QR-коду или коду из 6 цифр', 'Управление мышью, клавиатурой и геймпадом', 'Звук телефона на ПК', 'До 120 FPS, H.264 и H.265, битрейт до 40 Мбит/с', 'Может выключать экран телефона и не даёт ему заснуть', 'Понятные подсказки, если телефон не найден', 'Русский и английский интерфейс'],
+      uk: ['Під’єднання через Wi-Fi або USB', 'Додавання телефону за QR-кодом або кодом із 6 цифр', 'Керування мишею, клавіатурою та геймпадом', 'Звук телефону на ПК', 'До 120 FPS, H.264 і H.265, бітрейт до 40 Мбіт/с', 'Може вимикати екран телефону й не дає йому заснути', 'Зрозумілі підказки, якщо телефон не знайдено', 'Російський та англійський інтерфейс'],
+      en: ['Connects over Wi-Fi or USB', 'Add a phone with a QR code or a 6-digit code', 'Mouse, keyboard and gamepad control', 'Phone audio on your PC', 'Up to 120 FPS, H.264 and H.265, bitrate up to 40 Mbps', 'Can turn the phone screen off and keep the phone awake', 'Clear hints when the phone is not found', 'Russian and English interface']
+    },
+    images: ['screenshots/mirrory-1.png', 'screenshots/mirrory-2.png'],
+    shots: { ru: ['Главная, QR-код и настройки', 'Подсказка о потерянном сопряжении и настройки'], uk: ['Головна, QR-код і налаштування', 'Підказка про втрачене сполучення й налаштування'], en: ['Home, QR code and settings', 'Lost pairing hint and settings'] },
+    req: [
+      ['Windows', { ru: '10 (1809) или 11, x64', uk: '10 (1809) або 11, x64', en: '10 (1809) or 11, x64' }],
+      [{ ru: 'Телефон', uk: 'Телефон', en: 'Phone' }, { ru: 'Android, для Wi-Fi версия 11 или новее; включённый режим разработчика', uk: 'Android, для Wi-Fi версія 11 або новіша; увімкнений режим розробника', en: 'Android, version 11 or later for Wi-Fi; developer options enabled' }],
+      [{ ru: 'Сеть', uk: 'Мережа', en: 'Network' }, { ru: 'ПК и телефон в одной домашней сети или USB-кабель', uk: 'ПК і телефон в одній домашній мережі або USB-кабель', en: 'PC and phone on the same home network, or a USB cable' }],
+      [{ ru: 'Права', uk: 'Права', en: 'Rights' }, { ru: 'администратор не нужен', uk: 'адміністратор не потрібен', en: 'no admin needed' }],
+      [{ ru: 'Лицензии', uk: 'Ліцензії', en: 'Licenses' }, { ru: 'scrcpy, adb, FFmpeg, SDL, libusb и другие: <a href="licenses/mirrory-third-party.txt" rel="noopener">список, тексты и исходный код</a>', uk: 'scrcpy, adb, FFmpeg, SDL, libusb та інші: <a href="licenses/mirrory-third-party.txt" rel="noopener">список, тексти й вихідний код</a>', en: 'scrcpy, adb, FFmpeg, SDL, libusb and others: <a href="licenses/mirrory-third-party.txt" rel="noopener">list, texts and source code</a>' }]
+    ],
+    log: [
+      { v: '1.2.0', d: '2026-12-23', items: { ru: ['Первый открытый выпуск', 'Телефон добавляется по QR-коду, адрес и код вводить не нужно', 'Если телефон забыл компьютер, Mirrory так и пишет и сразу предлагает новый QR-код'], uk: ['Перший відкритий випуск', 'Телефон додається за QR-кодом, адресу й код вводити не потрібно', 'Якщо телефон забув комп’ютер, Mirrory так і пише й одразу пропонує новий QR-код'], en: ['First public release', 'Add the phone with a QR code, no address or code to type', 'If the phone no longer knows this PC, Mirrory says so and offers a new QR code'] } },
+      { v: '1.1.0', d: '2026-12-07', items: { ru: ['Помощник на телефоне сам включает отладку по Wi-Fi дома, в том числе после перезагрузки; отключается в настройках'], uk: ['Помічник на телефоні сам вмикає налагодження через Wi-Fi вдома, зокрема після перезавантаження; вимикається в налаштуваннях'], en: ['A helper on the phone turns on wireless debugging at home, also after a reboot; can be turned off in Settings'] } },
+      { v: '1.0.0', d: '2026-11-23', items: { ru: ['Первая версия: экран телефона на ПК по Wi-Fi или USB одной кнопкой, поиск телефона без ввода IP, журнал и настройки'], uk: ['Перша версія: екран телефону на ПК через Wi-Fi або USB однією кнопкою, пошук телефону без введення IP, журнал і налаштування'], en: ['First version: phone screen on the PC over Wi-Fi or USB with one button, no IP typing, log and settings'] } }
+    ]
   }
 ];
 
@@ -931,7 +967,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const view = $('#view');
 const fmtDate = (d, short) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'ru' ? 'ru-RU' : lang === 'uk' ? 'uk-UA' : 'en-US', short ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'long', year: 'numeric' });
 // Настоящие иконки программ (icons/<id>.png, 128 px); значок-заглушка — если иконки нет.
-const LOGOS = ['converty', 'fps-scope', 'd-shift', 'clipy', 'audiohub', 'docy', 'brighty', 'atoll', '404cord'];
+const LOGOS = ['converty', 'fps-scope', 'd-shift', 'clipy', 'audiohub', 'docy', 'brighty', 'atoll', 'mirrory', '404cord'];
 const icon = a => LOGOS.includes(a.id)
   ? `<span class="icon logo" style="--h:${a.hue}" aria-hidden="true"><img src="icons/${a.id}.png" alt="" width="128" height="128"></span>`
   : `<span class="icon" style="--h:${a.hue}" aria-hidden="true"><svg viewBox="0 0 24 24">${GLYPH[a.glyph]}</svg></span>`;
